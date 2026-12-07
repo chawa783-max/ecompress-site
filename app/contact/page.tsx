@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 
 const waMsg = encodeURIComponent("Bonjour ECOMPRESS, je souhaite discuter de mon projet.");
 const waLink = `https://wa.me/${CONTACT.waNumber}?text=${waMsg}`;
+const waLinkML = `https://wa.me/${CONTACT.waNumberML}?text=${waMsg}`;
 
 export default function ContactPage() {
   return (
@@ -38,11 +39,15 @@ export default function ContactPage() {
             <p className="font-mono text-xs text-emerald-400">⚡ CANAL LE PLUS RAPIDE</p>
             <h2 className="font-display font-extrabold text-2xl mt-2">WhatsApp Business</h2>
             <p className="text-slate-300 text-sm mt-2">Écrivez-nous directement : cadrage, questions, suivi de projet. En général on répond en quelques heures ouvrées.</p>
-            <p className="font-mono text-sm mt-4 text-slate-300">+222 33 77 01 56</p>
-            <div className="relative mt-5 flex flex-col sm:flex-row gap-3">
-              <a href={waLink} target="_blank" rel="noopener" className="bg-emerald-500 hover:bg-emerald-600 font-semibold rounded-xl px-6 py-3.5 text-center">💬 Démarrer la conversation</a>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 self-center"><span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> en ligne en journée (GMT)</span>
+            <div className="font-mono text-sm mt-4 space-y-1 text-slate-300">
+              <p>🇲🇷 {CONTACT.waDisplay}</p>
+              <p>🇲🇱 {CONTACT.waDisplayML}</p>
             </div>
+            <div className="relative mt-5 flex flex-col sm:flex-row gap-3">
+              <a href={waLink} target="_blank" rel="noopener" className="bg-emerald-500 hover:bg-emerald-600 font-semibold rounded-xl px-6 py-3.5 text-center">💬 WhatsApp Mauritanie</a>
+              <a href={waLinkML} target="_blank" rel="noopener" className="bg-white/10 border border-white/20 hover:bg-white/20 font-semibold rounded-xl px-6 py-3.5 text-center">💬 WhatsApp Mali</a>
+            </div>
+            <p className="relative inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 mt-3"><span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> en ligne en journée (GMT)</p>
             <p className="text-xs text-slate-400 mt-4">Horaires : lun–sam, 9h–18h GMT • Nouakchott & Bamako</p>
           </div>
 
