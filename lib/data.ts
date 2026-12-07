@@ -1,7 +1,11 @@
 export const CONTACT = {
   email: "chawa783@gmail.com",
   waNumber: "22233770156",
+  waDisplay: "+222 33 77 01 56 (Mauritanie)",
+  waNumberML: "22391571680",
+  waDisplayML: "+223 91 57 16 80 (Mali)",
   waLink: (msg: string) => `https://wa.me/22233770156?text=${msg}`,
+  waLinkML: (msg: string) => `https://wa.me/22391571680?text=${msg}`,
   zones: "Bamako • Nouakchott • Afrique de l'Ouest & International",
 };
 
