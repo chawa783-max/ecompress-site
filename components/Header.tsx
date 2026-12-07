@@ -1,9 +1,11 @@
+import Image from "next/image";
+
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white/85 backdrop-blur border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
         <a href="/" className="flex items-center gap-2 font-display font-extrabold text-lg tracking-tight">
-          <span className="w-8 h-8 rounded-lg bg-primary text-white grid place-items-center font-mono text-sm font-bold">E&gt;</span>
+          <Image src="/logo.png" alt="ECOMPRESS" width={32} height={32} className="rounded-lg" />
           ECOMPRESS
           <span className="hidden sm:inline font-mono text-[10px] font-medium bg-slate-100 border border-line rounded px-1.5 py-0.5 text-slate-500">SARLU</span>
         </a>
