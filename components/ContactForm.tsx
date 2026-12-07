@@ -71,7 +71,7 @@ export default function ContactForm() {
           <p className="text-slate-600 mt-3 text-sm leading-relaxed">Remplissez le formulaire : vous obtenez une <strong>estimation instantanée</strong> + un message pré-rempli pour WhatsApp et email. Nous revenons vers vous sous 24/48h.</p>
           <div className="mt-6 space-y-3 text-sm">
             <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3 bg-soft border border-line rounded-xl px-4 py-3 hover:border-primary/50"><span>✉️</span><span><strong>{CONTACT.email}</strong><br /><span className="text-slate-500">Email professionnel — devis & suivi</span></span></a>
-            <a href={`https://wa.me/${CONTACT.waNumber}`} target="_blank" rel="noopener" className="flex items-center gap-3 bg-soft border border-line rounded-xl px-4 py-3 hover:border-emerald-400"><span>💬</span><span><strong>WhatsApp Business</strong><br /><span className="text-slate-500">+222 33 77 01 56 — réponse rapide</span></span></a>
+            <a href={`https://wa.me/${CONTACT.waNumber}`} target="_blank" rel="noopener" className="flex items-center gap-3 bg-soft border border-line rounded-xl px-4 py-3 hover:border-emerald-400"><span>💬</span><span><strong>WhatsApp Business</strong><br /><span className="text-slate-500">🇲🇷 +222 33 77 01 56<br />🇲🇱 +223 91 57 16 80</span></span></a>
             <div className="flex items-center gap-3 bg-soft border border-line rounded-xl px-4 py-3"><span>📍</span><span><strong>Bamako • Nouakchott</strong><br /><span className="text-slate-500">Interventions Afrique de l&apos;Ouest & à distance</span></span></div>
           </div>
         </div>
