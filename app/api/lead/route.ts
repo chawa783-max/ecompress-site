@@ -52,7 +52,11 @@ export async function POST(req: Request) {
 
     if (error) {
       console.error("[ECOMPRESS Resend error]", error);
-      return NextResponse.json({ error: "Envoi email impossible, réessayez." }, { status: 502 });
+      const detail =
+        typeof error === "object" && error !== null && "message" in error
+          ? String((error as { message: unknown }).message)
+          : String(error);
+      return NextResponse.json({ error: "Envoi email impossible, réessayez.", detail }, { status: 502 });
     }
     return NextResponse.json({ ok: true, emailSent: true });
   } catch {
