@@ -1,8 +1,23 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
+/** Normalise l'expéditeur : accepte `Nom <email>`, `<email>`, `email` seul, avec ou sans guillemets/espaces. */
+function normalizeFrom(raw: string | undefined): string {
+  const fallback = "ECOMPRESS <onboarding@resend.dev>";
+  const v = (raw ?? "").trim().replace(/^["'«»]+|["'«»]+$/g, "").trim();
+  if (!v) return fallback;
+  const m = v.match(/^(.*?)<\s*([^<>\s,;]+@[^<>\s,;]+)\s*>$/);
+  if (m) {
+    const name = m[1].trim().replace(/^["'«»]+|["'«»]+$/g, "") || "ECOMPRESS";
+    return `${name} <${m[2].trim()}>`;
+  }
+  const email = v.match(/([^\s<>,;]+@[^\s<>,;]+)/)?.[1];
+  if (email) return `ECOMPRESS <${email}>`;
+  return fallback;
+}
+
 const TO = process.env.LEAD_TO_EMAIL ?? "chawa783@gmail.com";
-const FROM = process.env.LEAD_FROM_EMAIL ?? "ECOMPRESS <onboarding@resend.dev>";
+const FROM = normalizeFrom(process.env.LEAD_FROM_EMAIL);
 
 function esc(s: string): string {
   return String(s ?? "")
