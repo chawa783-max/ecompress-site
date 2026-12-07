@@ -38,10 +38,15 @@ export default function ContactForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? "Envoi impossible.");
       try { localStorage.setItem("ecompress_lead", JSON.stringify({ ...payload(), date: new Date().toISOString() })); } catch {}
-      const subject = encodeURIComponent(`[Devis] ${ptype} — ${name.trim()}`);
-      const body = encodeURIComponent(`Bonjour ECOMPRESS,\n\nNom : ${name}\nTél : ${phone}\nEmail : ${email || "—"}\nProjet : ${ptype}\nDélai : ${deadline}\n\nDétail :\n${desc}`);
-      window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
-      setSuccess(`Merci ${name.trim()} ! Votre demande est enregistrée — votre messagerie s'ouvre pour l'envoyer à ${CONTACT.email}. Pour une réponse plus rapide, utilisez aussi « Envoyer via WhatsApp ».`);
+      if (data.emailSent) {
+        setSuccess(`Merci ${name.trim()} ! Votre demande a bien été envoyée par email à notre équipe — nous revenons vers vous sous 24/48h. Pour une réponse plus rapide, utilisez aussi « Envoyer via WhatsApp ».`);
+        setName(""); setPhone(""); setEmail(""); setDesc("");
+      } else {
+        const subject = encodeURIComponent(`[Devis] ${ptype} — ${name.trim()}`);
+        const body = encodeURIComponent(`Bonjour ECOMPRESS,\n\nNom : ${name}\nTél : ${phone}\nEmail : ${email || "—"}\nProjet : ${ptype}\nDélai : ${deadline}\n\nDétail :\n${desc}`);
+        window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+        setSuccess(`Merci ${name.trim()} ! Votre demande est prête — votre messagerie s'ouvre pour l'envoyer à ${CONTACT.email}. Pour une réponse plus rapide, utilisez aussi « Envoyer via WhatsApp ».`);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Envoi impossible, réessayez.");
     } finally { setSending(false); }
