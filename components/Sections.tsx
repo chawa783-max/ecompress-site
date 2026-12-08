@@ -157,10 +157,44 @@ export function Faq() {
         <p className="relative text-slate-300 mt-3">Réservez votre échange de cadrage gratuit de 30 minutes. Sans engagement.</p>
         <div className="relative mt-6 flex flex-col sm:flex-row justify-center gap-3">
           <a href="#contact" className="btn-primary bg-primary font-semibold rounded-xl px-7 py-3.5">Demander mon devis gratuit</a>
-          <a href={`https://wa.me/22291571680?text=${encodeURIComponent("Bonjour ECOMPRESS, je souhaite un cadrage gratuit pour mon projet.")}`} target="_blank" rel="noopener" className="bg-emerald-500 hover:bg-emerald-600 font-semibold rounded-xl px-7 py-3.5">💬 WhatsApp direct</a>
+          <a href={`https://wa.me/22233770156?text=${encodeURIComponent("Bonjour ECOMPRESS, je souhaite un cadrage gratuit pour mon projet.")}`} target="_blank" rel="noopener" className="bg-emerald-500 hover:bg-emerald-600 font-semibold rounded-xl px-7 py-3.5">💬 WhatsApp direct</a>
         </div>
         <p className="relative font-mono text-[11px] text-slate-400 mt-4">chawa783@gmail.com • réponse &lt; 24 h ouvrées</p>
       </div>
+    </section>
+  );
+}
+
+const team = [
+  { icon: "🎯", initials: "DG", role: "Fondateur & Directeur Général", mission: "Vision, stratégie et relation clients clés. Garant de vos délais et de la qualité livrée." },
+  { icon: "💻", initials: "LD", role: "Lead Développeur Full-Stack", mission: "Architecture technique, qualité du code, React / Next.js / Node.js. Rien ne part en ligne sans sa validation." },
+  { icon: "🎨", initials: "UX", role: "Designer UX/UI", mission: "Interfaces simples et rapides, maquettes validées avec vous, expérience mobile-first soignée." },
+  { icon: "🔌", initials: "API", role: "Développeur Back-End & Intégrations", mission: "API, Mobile Money, cloud et sécurité. Vos outils connectés, vos données protégées." },
+  { icon: "📋", initials: "CP", role: "Chef de Projet", mission: "Planning contractuel, suivi hebdomadaire, un interlocuteur unique du cadrage à la mise en ligne." },
+  { icon: "🤝", initials: "CS", role: "Commercial & Support Client", mission: "Devis sous 24/48h, formation de vos équipes, support réactif après lancement." },
+];
+
+export function Equipe() {
+  return (
+    <section id="equipe" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+      <p className="font-mono text-xs text-primary font-medium">NOTRE ÉQUIPE</p>
+      <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mt-2">Des visages derrière le code.</h2>
+      <p className="text-slate-600 mt-3 max-w-2xl">Une équipe resserrée et senior : chaque projet est suivi par des personnes nommées, joignables et responsables.</p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+        {team.map((m) => (
+          <article key={m.role} className="card reveal bg-white border border-line rounded-2xl p-7 shadow-card text-center">
+            <div className="relative w-20 h-20 mx-auto">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-emerald-400 grid place-items-center text-white font-display font-extrabold text-xl">{m.initials}</div>
+              <span className="absolute -bottom-1 -right-1 text-lg bg-white rounded-full shadow" title="Portrait à venir">{m.icon}</span>
+            </div>
+            <p className="font-mono text-[11px] text-slate-400 mt-4">PHOTO À VENIR</p>
+            <h3 className="font-display font-bold text-lg mt-1">Nom à venir</h3>
+            <p className="text-sm font-semibold text-primary mt-0.5">{m.role}</p>
+            <p className="text-sm text-slate-600 mt-2">{m.mission}</p>
+          </article>
+        ))}
+      </div>
+      <p className="text-center text-sm text-slate-500 mt-8">Vous travaillez avec nous ? Vos portraits arrivent ici très bientôt. — <a href="/contact" className="font-semibold text-primary hover:underline">Rejoindre l&apos;aventure ? Contactez-nous →</a></p>
     </section>
   );
 }
@@ -175,7 +209,7 @@ export function Footer() {
           <p className="font-mono text-[11px] mt-3 text-slate-500">React • Next.js • Node.js • API • Mobile Money • Cloud</p>
         </div>
         <div><p className="text-white font-semibold mb-2">Navigation</p><p className="space-y-1"><a href="/#expertises" className="hover:text-white block">Expertises</a><a href="/#methode" className="hover:text-white block">Méthodologie</a><a href="/realisations" className="hover:text-white block">Réalisations</a><a href="/#contact" className="hover:text-white block">Devis gratuit</a></p></div>
-        <div><p className="text-white font-semibold mb-2">Contact</p><p>✉️ chawa783@gmail.com<br />💬 WhatsApp MR : +222 91 57 16 80 • +222 33 77 01 56<br />💬 WhatsApp ML : +223 91 57 16 80<br />📍 Bamako, Mali • Nouakchott, Mauritanie</p></div>
+        <div><p className="text-white font-semibold mb-2">Contact</p><p>✉️ chawa783@gmail.com<br />💬 WhatsApp : +222 33 77 01 56 (MR) • +223 91 57 16 80 (ML)<br />📍 Bamako, Mali • Nouakchott, Mauritanie</p></div>
       </div>
       <div className="border-t border-white/10"><div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-xs font-mono text-slate-500 flex justify-between"><span>© 2026 ECOMPRESS SARLU — Tous droits réservés.</span><span>Made with rigor in West Africa.</span></div></div>
     </footer>
