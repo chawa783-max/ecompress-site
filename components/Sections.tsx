@@ -171,7 +171,7 @@ const team = [
   { icon: "💻", initials: "LD", role: "Lead Développeur Full-Stack", mission: "Architecture technique, qualité du code, React / Next.js / Node.js. Rien ne part en ligne sans sa validation." },
   { icon: "🎨", initials: "UX", role: "Designer UX/UI", mission: "Interfaces simples et rapides, maquettes validées avec vous, expérience mobile-first soignée." },
   { icon: "🔌", initials: "API", role: "Développeur Back-End & Intégrations", mission: "API, Mobile Money, cloud et sécurité. Vos outils connectés, vos données protégées." },
-  { icon: "📋", initials: "CP", role: "Chef de Projet", mission: "Planning contractuel, suivi hebdomadaire, un interlocuteur unique du cadrage à la mise en ligne." },
+  { icon: "📋", initials: "OA", name: "Ousmane Ag Almounzer", role: "Chef de Projet", photo: "/team/ousmane.jpg", mission: "Planning contractuel, suivi hebdomadaire, un interlocuteur unique du cadrage à la mise en ligne." },
   { icon: "🤝", initials: "CS", role: "Commercial & Support Client", mission: "Devis sous 24/48h, formation de vos équipes, support réactif après lancement." },
 ];
 
