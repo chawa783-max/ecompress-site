@@ -167,7 +167,7 @@ export function Faq() {
 
 const team = [
   { icon: "🎯", initials: "MA", name: "Med Assaleh AG Med Alkhamis", role: "Fondateur & PDG", photo: "/team/med-assaleh.jpg", mission: "Vision, stratégie et relation clients clés. Garant de vos délais et de la qualité livrée." },
-  { icon: "🏢", initials: "DG", role: "Directeur Général", mission: "Pilotage opérationnel et coordination des équipes." },
+  { icon: "🏢", initials: "ME", name: "Mohamed El Moctar Ag Elhousseiny", role: "Directeur Général", photo: "/team/mohamed-el-moctar.jpg", mission: "Pilotage opérationnel et coordination des équipes." },
   { icon: "💻", initials: "MM", name: "Mohamed Ag Mohamed", role: "Développeur Full-Stack Principal", mission: "Architecture technique, qualité du code, React / Next.js / Node.js. Rien ne part en ligne sans sa validation." },
   { icon: "🎨", initials: "EM", name: "Ehya Ag Mohamed", role: "Concepteur UX/UI", mission: "Interfaces simples et rapides, maquettes validées avec vous, expérience mobile-first soignée." },
   { icon: "🔌", initials: "LT", name: "Lehbib Taleb", role: "Développeur Back-End & API", mission: "API, Mobile Money, cloud et sécurité. Vos outils connectés, vos données protégées." },
