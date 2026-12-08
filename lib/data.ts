@@ -2,6 +2,8 @@ export const CONTACT = {
   email: "chawa783@gmail.com",
   waNumber: "22291571680",
   waDisplay: "+222 91 57 16 80 (Mauritanie)",
+  waNumberMR2: "22233770156",
+  waDisplayMR2: "+222 33 77 01 56 (Mauritanie)",
   waNumberML: "22391571680",
   waDisplayML: "+223 91 57 16 80 (Mali)",
   waLink: (msg: string) => `https://wa.me/22291571680?text=${msg}`,
