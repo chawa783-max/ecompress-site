@@ -157,7 +157,7 @@ export function Faq() {
         <p className="relative text-slate-300 mt-3">Réservez votre échange de cadrage gratuit de 30 minutes. Sans engagement.</p>
         <div className="relative mt-6 flex flex-col sm:flex-row justify-center gap-3">
           <a href="#contact" className="btn-primary bg-primary font-semibold rounded-xl px-7 py-3.5">Demander mon devis gratuit</a>
-          <a href={`https://wa.me/22233770156?text=${encodeURIComponent("Bonjour ECOMPRESS, je souhaite un cadrage gratuit pour mon projet.")}`} target="_blank" rel="noopener" className="bg-emerald-500 hover:bg-emerald-600 font-semibold rounded-xl px-7 py-3.5">💬 WhatsApp direct</a>
+          <a href={`https://wa.me/22291571680?text=${encodeURIComponent("Bonjour ECOMPRESS, je souhaite un cadrage gratuit pour mon projet.")}`} target="_blank" rel="noopener" className="bg-emerald-500 hover:bg-emerald-600 font-semibold rounded-xl px-7 py-3.5">💬 WhatsApp direct</a>
         </div>
         <p className="relative font-mono text-[11px] text-slate-400 mt-4">chawa783@gmail.com • réponse &lt; 24 h ouvrées</p>
       </div>
@@ -175,7 +175,7 @@ export function Footer() {
           <p className="font-mono text-[11px] mt-3 text-slate-500">React • Next.js • Node.js • API • Mobile Money • Cloud</p>
         </div>
         <div><p className="text-white font-semibold mb-2">Navigation</p><p className="space-y-1"><a href="/#expertises" className="hover:text-white block">Expertises</a><a href="/#methode" className="hover:text-white block">Méthodologie</a><a href="/realisations" className="hover:text-white block">Réalisations</a><a href="/#contact" className="hover:text-white block">Devis gratuit</a></p></div>
-        <div><p className="text-white font-semibold mb-2">Contact</p><p>✉️ chawa783@gmail.com<br />💬 WhatsApp : +222 33 77 01 56 (MR) • +223 91 57 16 80 (ML)<br />📍 Bamako, Mali • Nouakchott, Mauritanie</p></div>
+        <div><p className="text-white font-semibold mb-2">Contact</p><p>✉️ chawa783@gmail.com<br />💬 WhatsApp : +222 91 57 16 80 (MR) • +223 91 57 16 80 (ML)<br />📍 Bamako, Mali • Nouakchott, Mauritanie</p></div>
       </div>
       <div className="border-t border-white/10"><div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-xs font-mono text-slate-500 flex justify-between"><span>© 2026 ECOMPRESS SARLU — Tous droits réservés.</span><span>Made with rigor in West Africa.</span></div></div>
     </footer>
