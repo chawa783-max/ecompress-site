@@ -175,7 +175,7 @@ export function Footer() {
           <p className="font-mono text-[11px] mt-3 text-slate-500">React • Next.js • Node.js • API • Mobile Money • Cloud</p>
         </div>
         <div><p className="text-white font-semibold mb-2">Navigation</p><p className="space-y-1"><a href="/#expertises" className="hover:text-white block">Expertises</a><a href="/#methode" className="hover:text-white block">Méthodologie</a><a href="/realisations" className="hover:text-white block">Réalisations</a><a href="/#contact" className="hover:text-white block">Devis gratuit</a></p></div>
-        <div><p className="text-white font-semibold mb-2">Contact</p><p>✉️ chawa783@gmail.com<br />💬 WhatsApp : +222 91 57 16 80 (MR) • +223 91 57 16 80 (ML)<br />📍 Bamako, Mali • Nouakchott, Mauritanie</p></div>
+        <div><p className="text-white font-semibold mb-2">Contact</p><p>✉️ chawa783@gmail.com<br />💬 WhatsApp MR : +222 91 57 16 80 • +222 33 77 01 56<br />💬 WhatsApp ML : +223 91 57 16 80<br />📍 Bamako, Mali • Nouakchott, Mauritanie</p></div>
       </div>
       <div className="border-t border-white/10"><div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-xs font-mono text-slate-500 flex justify-between"><span>© 2026 ECOMPRESS SARLU — Tous droits réservés.</span><span>Made with rigor in West Africa.</span></div></div>
     </footer>
