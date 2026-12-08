@@ -41,6 +41,7 @@ export default function ContactPage() {
             <p className="text-slate-300 text-sm mt-2">Écrivez-nous directement : cadrage, questions, suivi de projet. En général on répond en quelques heures ouvrées.</p>
             <div className="font-mono text-sm mt-4 space-y-1 text-slate-300">
               <p>🇲🇷 {CONTACT.waDisplay}</p>
+              <p>🇲🇷 {CONTACT.waDisplayMR2}</p>
               <p>🇲🇱 {CONTACT.waDisplayML}</p>
             </div>
             <div className="relative mt-5 flex flex-col sm:flex-row gap-3">
