@@ -166,7 +166,8 @@ export function Faq() {
 }
 
 const team = [
-  { icon: "🎯", initials: "DG", role: "Fondateur & Directeur Général", mission: "Vision, stratégie et relation clients clés. Garant de vos délais et de la qualité livrée." },
+  { icon: "🎯", initials: "MA", name: "Med Assaleh AG Med Alkhamis", role: "Fondateur & PDG", photo: "/team/med-assaleh.jpg", mission: "Vision, stratégie et relation clients clés. Garant de vos délais et de la qualité livrée." },
+  { icon: "🏢", initials: "DG", role: "Directeur Général", mission: "Pilotage opérationnel et coordination des équipes." },
   { icon: "💻", initials: "LD", role: "Lead Développeur Full-Stack", mission: "Architecture technique, qualité du code, React / Next.js / Node.js. Rien ne part en ligne sans sa validation." },
   { icon: "🎨", initials: "UX", role: "Designer UX/UI", mission: "Interfaces simples et rapides, maquettes validées avec vous, expérience mobile-first soignée." },
   { icon: "🔌", initials: "API", role: "Développeur Back-End & Intégrations", mission: "API, Mobile Money, cloud et sécurité. Vos outils connectés, vos données protégées." },
@@ -184,11 +185,21 @@ export function Equipe() {
         {team.map((m) => (
           <article key={m.role} className="card reveal bg-white border border-line rounded-2xl p-7 shadow-card text-center">
             <div className="relative w-20 h-20 mx-auto">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-emerald-400 grid place-items-center text-white font-display font-extrabold text-xl">{m.initials}</div>
-              <span className="absolute -bottom-1 -right-1 text-lg bg-white rounded-full shadow" title="Portrait à venir">{m.icon}</span>
+              {"photo" in m && m.photo ? (
+                <img src={m.photo} alt={m.name} className="w-20 h-20 rounded-full object-cover border-2 border-primary/20" />
+              ) : (
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-emerald-400 grid place-items-center text-white font-display font-extrabold text-xl">{m.initials}</div>
+              )}
+              <span className="absolute -bottom-1 -right-1 text-lg bg-white rounded-full shadow">{m.icon}</span>
             </div>
-            <p className="font-mono text-[11px] text-slate-400 mt-4">PHOTO À VENIR</p>
-            <h3 className="font-display font-bold text-lg mt-1">Nom à venir</h3>
+            {"photo" in m && m.photo ? (
+              <h3 className="font-display font-bold text-lg mt-4">{m.name}</h3>
+            ) : (
+              <>
+                <p className="font-mono text-[11px] text-slate-400 mt-4">PHOTO À VENIR</p>
+                <h3 className="font-display font-bold text-lg mt-1">Nom à venir</h3>
+              </>
+            )}
             <p className="text-sm font-semibold text-primary mt-0.5">{m.role}</p>
             <p className="text-sm text-slate-600 mt-2">{m.mission}</p>
           </article>
