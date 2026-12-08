@@ -168,11 +168,11 @@ export function Faq() {
 const team = [
   { icon: "🎯", initials: "MA", name: "Med Assaleh AG Med Alkhamis", role: "Fondateur & PDG", photo: "/team/med-assaleh.jpg", mission: "Vision, stratégie et relation clients clés. Garant de vos délais et de la qualité livrée." },
   { icon: "🏢", initials: "DG", role: "Directeur Général", mission: "Pilotage opérationnel et coordination des équipes." },
-  { icon: "💻", initials: "LD", role: "Lead Développeur Full-Stack", mission: "Architecture technique, qualité du code, React / Next.js / Node.js. Rien ne part en ligne sans sa validation." },
-  { icon: "🎨", initials: "UX", role: "Designer UX/UI", mission: "Interfaces simples et rapides, maquettes validées avec vous, expérience mobile-first soignée." },
-  { icon: "🔌", initials: "API", role: "Développeur Back-End & Intégrations", mission: "API, Mobile Money, cloud et sécurité. Vos outils connectés, vos données protégées." },
+  { icon: "💻", initials: "MM", name: "Mohamed Ag Mohamed", role: "Développeur Full-Stack Principal", mission: "Architecture technique, qualité du code, React / Next.js / Node.js. Rien ne part en ligne sans sa validation." },
+  { icon: "🎨", initials: "EM", name: "Ehya Ag Mohamed", role: "Concepteur UX/UI", mission: "Interfaces simples et rapides, maquettes validées avec vous, expérience mobile-first soignée." },
+  { icon: "🔌", initials: "LT", name: "Lehbib Taleb", role: "Développeur Back-End & API", mission: "API, Mobile Money, cloud et sécurité. Vos outils connectés, vos données protégées." },
   { icon: "📋", initials: "OA", name: "Ousmane Ag Almounzer", role: "Chef de Projet", photo: "/team/ousmane.jpg", mission: "Planning contractuel, suivi hebdomadaire, un interlocuteur unique du cadrage à la mise en ligne." },
-  { icon: "🤝", initials: "CS", role: "Commercial & Support Client", mission: "Devis sous 24/48h, formation de vos équipes, support réactif après lancement." },
+  { icon: "🤝", initials: "SA", name: "Sayidi Ag Alalaouen", role: "Commercial & Assistance", mission: "Devis sous 24/48h, formation de vos équipes, support réactif après lancement." },
 ];
 
 export function Equipe() {
@@ -192,8 +192,11 @@ export function Equipe() {
               )}
               <span className="absolute -bottom-1 -right-1 text-lg bg-white rounded-full shadow">{m.icon}</span>
             </div>
-            {"photo" in m && m.photo ? (
-              <h3 className="font-display font-bold text-lg mt-4">{m.name}</h3>
+            {"name" in m && m.name ? (
+              <>
+                {"photo" in m && m.photo ? null : <p className="font-mono text-[11px] text-slate-400 mt-4">PHOTO À VENIR</p>}
+                <h3 className="font-display font-bold text-lg mt-1">{m.name}</h3>
+              </>
             ) : (
               <>
                 <p className="font-mono text-[11px] text-slate-400 mt-4">PHOTO À VENIR</p>
