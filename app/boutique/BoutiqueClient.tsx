@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { PRODUCTS, CATS, PRICE_BANDS, allProducts, fmtMRU, type Product } from "../../lib/boutique";
+import { PRODUCTS, CATS, PRICE_BANDS, fmtMRU, type Product } from "../../lib/boutique";
 import { addToCart, useCart, cartCount } from "../../lib/cart";
 import { CONTACT } from "../../lib/data";
 import ShopCart from "../../components/ShopCart";
@@ -18,11 +18,18 @@ export default function BoutiqueClient() {
 
   const [catalog, setCatalog] = useState<Product[]>(PRODUCTS);
   useEffect(() => {
-    setCatalog(allProducts());
-    const fn = () => setCatalog(allProducts());
-    window.addEventListener("ecompress-products", fn);
-    window.addEventListener("storage", fn);
-    return () => { window.removeEventListener("ecompress-products", fn); window.removeEventListener("storage", fn); };
+    let alive = true;
+    async function load() {
+      try {
+        const res = await fetch("/api/products", { cache: "no-store" });
+        const data = await res.json();
+        if (alive && Array.isArray(data.products) && data.products.length > 0) setCatalog(data.products);
+      } catch {}
+    }
+    load();
+    const fn = () => load();
+    window.addEventListener("focus", fn);
+    return () => { alive = false; window.removeEventListener("focus", fn); };
   }, []);
   const bandTest = PRICE_BANDS.find((b) => b.id === band)?.test ?? (() => true);
   const list = useMemo(
