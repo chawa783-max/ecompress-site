@@ -1,4 +1,4 @@
-import { kv } from "@vercel/kv";
+import { kvGet, kvSet } from "./kv-rest";
 import { MERCHANT } from "./boutique";
 
 export type Settings = {
@@ -19,14 +19,14 @@ export const DEFAULT_SETTINGS: Settings = {
 
 export async function getSettings(): Promise<Settings> {
   try {
-    const s = await kv.get<Settings>(KEY);
+    const s = await kvGet<Settings>(KEY);
     if (s && typeof s === "object") return { ...DEFAULT_SETTINGS, ...s, merchants: { ...DEFAULT_SETTINGS.merchants, ...(s.merchants || {}) } };
   } catch {}
   return DEFAULT_SETTINGS;
 }
 
 export async function saveSettings(s: Settings): Promise<void> {
-  await kv.set(KEY, s);
+  await kvSet(KEY, s);
 }
 
 export function sanitizeSettings(b: unknown): Settings | null {
