@@ -1,22 +1,20 @@
-import { kv } from "@vercel/kv";
+import { kvConfigured } from "./kv-rest";
 import { PRODUCTS } from "./boutique";
 import type { Product } from "./boutique";
 export type { Product } from "./boutique";
+
+import { kvGet, kvSet } from "./kv-rest";
 
 const KEY = "ecompress:products";
 
 /** Produits personnalisés depuis la base partagée. [] si base non configurée. */
 export async function getCustomProducts(): Promise<Product[]> {
-  try {
-    const arr = await kv.get<Product[]>(KEY);
-    return Array.isArray(arr) ? arr.filter((p) => p && p.id && p.name) : [];
-  } catch {
-    return [];
-  }
+  const arr = await kvGet<Product[]>(KEY);
+  return Array.isArray(arr) ? arr.filter((p) => p && p.id && p.name) : [];
 }
 
-export async function saveCustomProducts(list: Product[]): Promise<void> {
-  await kv.set(KEY, list);
+export async function saveCustomProducts(list: Product[]): Promise<boolean> {
+  return kvSet(KEY, list);
 }
 
 /** Catalogue complet : personnalisés (prioritaires) + démo. */
@@ -27,7 +25,7 @@ export async function getAllProducts(): Promise<Product[]> {
 }
 
 export function dbConfigured(): boolean {
-  return !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+  return kvConfigured();
 }
 
 export function adminOk(req: Request): boolean {
