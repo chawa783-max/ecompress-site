@@ -38,6 +38,11 @@ export async function POST(req: Request) {
       .map((i) => `<tr><td>${esc(i.name)}</td><td style="text-align:center">${i.qty}</td><td style="text-align:right">${fmt(i.price * i.qty)}</td></tr>`)
       .join("");
 
+    try {
+      const { pushOrder } = await import("../../../lib/orders");
+      await pushOrder({ ref, name: String(name).trim(), phone: String(phone), mode, quartier: String(quartier || ""), fee: Number(fee) || 0, payment: String(payment), txCode: String(txCode || ""), items, subtotal: Number(subtotal) || 0, total: Number(total) || 0, status: "nouvelle", date: new Date().toISOString() });
+    } catch {}
+
     if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
