@@ -15,6 +15,12 @@ export default function BoutiqueClient() {
   const [cartOpen, setCartOpen] = useState(false);
   const [cart] = useCart();
   const [toast, setToast] = useState("");
+  const [annonce, setAnnonce] = useState("");
+  useEffect(() => {
+    fetch("/api/settings", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (data.settings?.announcement) setAnnonce(data.settings.announcement);
+    }).catch(() => {});
+  }, []);
 
   const [catalog, setCatalog] = useState<Product[]>(PRODUCTS);
   useEffect(() => {
@@ -50,6 +56,7 @@ export default function BoutiqueClient() {
 
   return (
     <div>
+      {annonce && <div className="bg-primary text-white text-center text-sm font-semibold rounded-xl px-4 py-3 mb-5">📢 {annonce}</div>}
       {/* Bandeau réassurance */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
         {[
