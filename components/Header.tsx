@@ -15,6 +15,7 @@ export default function Header() {
           <a href="/realisations" className="hover:text-primary">Réalisations</a>
           <a href="/services" className="hover:text-primary">Services</a>
           <a href="/#equipe" className="hover:text-primary">Équipe</a>
+          <a href="/boutique" className="hover:text-primary">Boutique</a>
           <a href="/#faq" className="hover:text-primary">FAQ</a>
           <a href="/contact" className="hover:text-primary">Contact</a>
         </nav>
