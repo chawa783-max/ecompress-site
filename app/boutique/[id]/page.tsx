@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
 import Reveal from "../../../components/Reveal";
 import { Footer } from "../../../components/Sections";
-import ProductClient from "./ProductClient";
+import ProductRouteClient from "./ProductRouteClient";
 import { PRODUCTS, fmtMRU } from "../../../lib/boutique";
 
 export function generateStaticParams() {
@@ -22,14 +22,11 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 export default function ProductPage({ params }: { params: { id: string } }) {
   const product = PRODUCTS.find((x) => x.id === params.id);
   if (!product) notFound();
-  const related = PRODUCTS.filter((x) => x.id !== product.id && x.cat === product.cat).concat(
-    PRODUCTS.filter((x) => x.id !== product.id && x.cat !== product.cat)
-  ).slice(0, 4);
   return (
     <Reveal>
       <Header />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
-        <ProductClient product={product} related={related} />
+        <ProductRouteClient id={params.id} />
       </main>
       <Footer />
     </Reveal>
