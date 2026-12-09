@@ -1,7 +1,8 @@
 // Client REST minimal pour Upstash (sans SDK) — partagé par produits, réglages, commandes.
 function kvEnv(): { url: string; token: string } | null {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
+  // Compatible Vercel KV natif ET intégration Upstash Redis du marketplace
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) return null;
   return { url: url.replace(/\/$/, ""), token };
 }
@@ -40,5 +41,5 @@ export async function kvSet(key: string, value: unknown): Promise<boolean> {
 }
 
 export function kvConfigured(): boolean {
-  return !!process.env.KV_REST_API_URL && !!process.env.KV_REST_API_TOKEN;
+  return !!kvEnv();
 }
