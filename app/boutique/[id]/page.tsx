@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
 import Reveal from "../../../components/Reveal";
 import { Footer } from "../../../components/Sections";
@@ -20,8 +19,6 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = PRODUCTS.find((x) => x.id === params.id);
-  if (!product) notFound();
   return (
     <Reveal>
       <Header />
