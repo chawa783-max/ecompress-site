@@ -117,12 +117,12 @@ export const PAYMENTS = [
   { id: "click", label: "Click", icon: "👆", hint: "Transférez puis collez le code." },
 ] as const;
 
-// 👉 Remplacez par VOS numéros marchands (sans espaces)
+// Numéros marchands ECOMPRESS
 export const MERCHANT = {
-  bankily: "36 XX XX XX",
-  masrvi: "36 XX XX XX",
-  sedad: "36 XX XX XX",
-  click: "36 XX XX XX",
+  bankily: "22162212",
+  masrvi: "22162212",
+  sedad: "22162212",
+  click: "22162212",
 };
 
 export const fmtMRU = (n: number) => n.toLocaleString("fr-FR") + " MRU";
@@ -132,4 +132,35 @@ export function validPhone(raw: string): string | null {
   const d = raw.replace(/[\s.-]/g, "");
   const m = d.match(/^(?:\+?222)?([234]\d{7})$/);
   return m ? "222" + m[1] : null;
+}
+
+
+// ---------- Produits personnalisés (ajoutés depuis /admin/boutique) ----------
+const CUSTOM_KEY = "ecompress_custom_products";
+
+export function loadCustomProducts(): Product[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(CUSTOM_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter((p) => p && p.id && p.name) : [];
+  } catch { return []; }
+}
+
+export function saveCustomProducts(list: Product[]) {
+  try {
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    window.dispatchEvent(new Event("ecompress-products"));
+  } catch {}
+}
+
+/** Catalogue complet = démo + personnalisés (côté client). Côté serveur : démo uniquement. */
+export function allProducts(): Product[] {
+  const customs = loadCustomProducts();
+  const ids = new Set(customs.map((p) => p.id));
+  return [...customs, ...PRODUCTS.filter((p) => !ids.has(p.id))];
+}
+
+export function findProduct(id: string): Product | undefined {
+  return allProducts().find((p) => p.id === id);
 }
