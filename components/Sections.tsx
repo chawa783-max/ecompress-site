@@ -190,7 +190,7 @@ export function Equipe() {
             </div>
             {"name" in m && m.name ? (
               <>
-                {"photo" in m && m.photo ? null : <p className="font-mono text-[11px] text-slate-400 mt-4">PHOTO À VENIR</p>}
+
                 <h3 className="font-display font-bold text-lg mt-1">{m.name}</h3>
               </>
             ) : (
