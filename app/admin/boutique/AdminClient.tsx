@@ -76,19 +76,31 @@ export default function AdminClient() {
     setForm((f) => ({ ...f, [k]: v }));
   }
 
+  function fileToDataUrl(file: File, maxSize = 900): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const r = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * r);
+        c.height = Math.round(img.height * r);
+        c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", 0.8));
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
   async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
     if (!f) return;
     setUploading(true); setError("");
     try {
-      const fd = new FormData();
-      fd.append("file", f);
-      const res = await fetch("/api/upload", { method: "POST", headers: { "x-admin-code": code() }, body: fd });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Envoi impossible.");
-      set("image", data.url);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Envoi impossible.");
+      set("image", await fileToDataUrl(f));
+    } catch {
+      setError("Image illisible.");
     } finally { setUploading(false); }
   }
 
