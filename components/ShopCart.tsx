@@ -1,6 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PRODUCTS, QUARTIERS, PAYMENTS, MERCHANT, fmtMRU, validPhone } from "../lib/boutique";
+import { DEFAULT_SETTINGS, type Settings } from "../lib/settings";
 import { useCart, saveCart, cartCount } from "../lib/cart";
 import { CONTACT } from "../lib/data";
 
@@ -18,14 +19,21 @@ export default function ShopCart({ open, onClose }: { open: boolean; onClose: ()
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [ref, setRef] = useState("");
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  useEffect(() => {
+    fetch("/api/settings", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (data.settings) setSettings(data.settings);
+    }).catch(() => {});
+  }, []);
 
   const items = PRODUCTS.filter((p) => cart[p.id]);
   const subtotal = items.reduce((s, p) => s + p.price * (cart[p.id] ?? 0), 0);
-  const fee = mode === "retrait" ? 0 : (QUARTIERS.find((q) => q.name === quartier)?.fee ?? 0);
+  const zone = QUARTIERS.find((q) => q.name === quartier)?.zone;
+  const fee = mode === "retrait" ? 0 : zone === "périphérie" ? settings.feePeri : settings.feeCentre;
   const total = subtotal + fee;
   const payLabel = PAYMENTS.find((p) => p.id === payment)?.label ?? payment;
   const needTx = payment !== "cash";
-  const merchant = payment !== "cash" ? MERCHANT[payment as keyof typeof MERCHANT] : "";
+  const merchant = payment !== "cash" ? (settings.merchants[payment as keyof Settings["merchants"]] || MERCHANT[payment as keyof typeof MERCHANT]) : "";
 
   const orderLines = useMemo(
     () => items.map((p) => ({ name: p.name, qty: cart[p.id] ?? 0, price: p.price })),
